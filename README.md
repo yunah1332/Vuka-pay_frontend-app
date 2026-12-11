@@ -1,6 +1,14 @@
-# ElementPay Mini-App frontend
+# VukaPay Mini-App frontend
 
-A standalone, backend-connected frontend for the Django ElementPay mini-app. It is built with plain HTML, CSS, and JavaScript—no framework, build step, or frontend dependencies. The interface follows the screenshots' dark ElementPay look and adapts to mobile screens.
+A standalone, backend-connected React frontend for the Django Vukapay mini-app. It uses Vite for development and builds, and preserves the Vukapay look across desktop and mobile screens.
+
+## Frontend summary
+
+- **React + Vite:** component-based UI, reactive state, and a production build pipeline.
+- **Main views:** wallet overview, send/off-ramp, buy/on-ramp, and transaction activity.
+- **Demo mode:** creates and stores sample orders locally without contacting the payment backend.
+- **API mode:** connects to a Django API for order creation, health checks, and status refreshes.
+- **User experience:** responsive sidebar/navigation, search and filtering, light/dark theme, modals, and status toasts.
 
 ## What is included
 
@@ -14,19 +22,25 @@ Wallet balances, market prices, and token/network selectors are illustrative onl
 
 ## Run the frontend
 
-You need Python 3 to serve the static files; no npm or Node.js setup is required:
+Install dependencies and start the Vite development server:
 
 ```bash
-cd elementpay-mini-frontend
-python3 -m http.server 4173 --bind 127.0.0.1
+npm install
+npm run dev
 ```
 
-Open <http://127.0.0.1:4173>. It starts in **Demo mode**. Demo orders are clearly marked, remain local to this browser, and do not call Safaricom or the Django backend.
+Open the URL shown by Vite, typically <http://localhost:5173>. It starts in **Demo mode**. Demo orders are clearly marked, remain local to this browser, and do not call Safaricom or the Django backend.
+
+Create a production build with:
+
+```bash
+npm run build
+```
 
 ## Connect to Django
 
-1. Follow `django_elementpay/README.md` to install dependencies and configure the backend.
-2. Set `ELEMENTPAY_FRONTEND_ORIGIN=http://127.0.0.1:4173` in the Django `.env` so the backend allows this exact browser origin.
+1. Follow `django_VUKAPAY/README.md` to install dependencies and configure the backend.
+2. Set `VUKAPAY_FRONTEND_ORIGIN=http://127.0.0.1:4173` in the Django `.env` so the backend allows this exact browser origin.
 3. Keep the backend in `MPESA_MODE=mock` while developing, run migrations, and start Django at `http://127.0.0.1:8000`.
 4. In the frontend, select **Connect wallet** → **Connection settings**, enter `http://127.0.0.1:8000/api/v1` and the development API key, then select **Connect API**.
 5. To leave API mode, open Connection settings and select **Use demo mode**.
@@ -43,4 +57,4 @@ The off-ramp screen only records the submitted transaction hash; the Django MVP 
 
 The frontend stores orders created in this browser so it can render Activity. It does not expose a backend endpoint for listing all orders; the **Refresh** button fetches the latest status of orders this browser created while connected to the API. Backend callback notifications determine final order status.
 
-For cross-origin requests, the Django backend must allow the exact origin in `ELEMENTPAY_FRONTEND_ORIGIN`. Use HTTPS for deployed frontend and backend origins. For local development, use the same host spelling as configured (for example `127.0.0.1` rather than `localhost`).
+For cross-origin requests, the Django backend must allow the exact origin in `VUKAPAY_FRONTEND_ORIGIN`. Use HTTPS for deployed frontend and backend origins. For local development, use the same host spelling as configured (for example `127.0.0.1` rather than `localhost`).
